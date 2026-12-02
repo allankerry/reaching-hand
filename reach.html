@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allan Kerry — See My Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f2ef;
+    --ink: #0d0d0d;
+    --muted: #7a7873;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Satoshi", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(80% 70% at 50% 40%, #fbfaf8 0%, var(--paper) 60%, #e6e4df 100%) fixed;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px clamp(16px, 4vw, 48px);
+    background: rgba(243,242,239,.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,0,0,.07);
+  }
+  .logo { justify-self: start; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--muted); }
+  .links { grid-column: 2; display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); list-style: none; }
+  .desktop-only { grid-column: 3; justify-self: end; }
+  .mobile-only { display: none; }
+  .links a { font-size: 15px; font-weight: 500; color: #4a4945; text-decoration: none; transition: color .2s; }
+  .links a:hover { color: var(--ink); }
+  .talk {
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    color: #fff; background: var(--ink);
+    padding: 11px 20px; border-radius: 999px;
+    transition: transform .2s;
+  }
+  .talk:hover { transform: translateY(-1px); }
+  .links .talk, .links .talk:hover { color: #fff; }
+  .menu-btn {
+    display: none; width: 40px; height: 40px; border: 0; border-radius: 12px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); cursor: pointer;
+    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+  }
+  .menu-btn span { width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .25s, opacity .25s; }
+  .nav.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+  .nav.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 720px) {
+    .menu-btn { display: flex; grid-column: 3; justify-self: end; }
+    .desktop-only { display: none; }
+    .mobile-only { display: block; }
+    .links {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 4px;
+      padding: 12px 16px 20px; background: #fbfaf8;
+      border-bottom: 1px solid rgba(0,0,0,.07);
+      display: none;
+    }
+    .nav.open .links { display: flex; }
+    .links a { display: block; padding: 12px 4px; font-size: 17px; }
+    .links .talk { text-align: center; margin-top: 8px; padding: 14px; }
+  }
+
+  /* the arm is drawn here, underneath the button */
+  #arm {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 110px 16px 60px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .headline {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 92px);
+    line-height: .95;
+    letter-spacing: -.015em;
+  }
+  .headline em { color: var(--muted); }
+
+  .btn-wrap {
+    position: relative;
+    z-index: 10;            /* above the arm, so the strands come out from underneath */
+    margin: 34px 0 30px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(18px, 2.2vw, 26px) clamp(34px, 4vw, 52px);
+    font: 700 clamp(22px, 2.6vw, 34px)/1 var(--sans);
+    letter-spacing: -.02em;
+    color: #f4f4f4;
+    text-decoration: none;
+    border-radius: 999px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(180deg, #2b2b2b 0%, #0a0a0a 60%, #000 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,.28),
+      inset 0 -6px 12px rgba(0,0,0,.6),
+      0 2px 3px rgba(0,0,0,.35),
+      0 18px 40px -12px rgba(0,0,0,.55);
+    transform-origin: 50% 50%;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .pill:active { filter: brightness(1.2); }
+  .pill:focus-visible { outline: 3px solid #9a9890; outline-offset: 6px; }
+
+  .lede { max-width: 520px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; color: #4a4945; }
+  .lede strong { color: var(--ink); }
+  .hint {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .fade {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+  /* ---------- Selected work ---------- */
+  .work {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px clamp(16px, 4vw, 48px) 120px;
+  }
+  .work h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 60px);
+    margin-bottom: 28px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 20px 40px -28px rgba(0,0,0,.35);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover { transform: translateY(-4px); }
+  .thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    background: var(--c);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 3vw, 44px);
+    color: #fff;
+  }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .meta b { font-family: var(--serif); font-weight: 400; font-size: 26px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f4f4f4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2b2b2b, #000);
+  }
+  .card p { font-size: 14px; color: var(--muted); }
+  .end {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin-top: 90px;
+    text-align: center;
+  }
+  .end p { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); }
+  .end .pill { font-size: clamp(18px, 2vw, 24px); padding: 18px 34px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+  <canvas id="arm" aria-hidden="true"></canvas>
+
+  <nav class="nav" id="nav">
+    <a class="logo" href="#">Allan<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="mailto:allankerry100@gmail.com">Contact</a></li>
+      <li class="mobile-only"><a class="talk" href="mailto:allankerry100@gmail.com">Let's Talk</a></li>
+    </ul>
+    <a class="talk desktop-only" href="mailto:allankerry100@gmail.com">Let's Talk</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow fade" style="--d:.1s">Web Designer &amp; Developer</p>
+      <h1 class="headline fade" style="--d:.2s">Hi, I'm Allan.<br><em>Come closer.</em></h1>
+
+      <div class="btn-wrap fade" style="--d:.4s" id="btnWrap">
+        <a class="pill" id="pill" href="#work">see my portfolio</a>
+      </div>
+
+      <p class="lede fade" style="--d:.55s">
+        I'm <strong>Allan Kerry</strong>, a web designer and developer who turns ideas into
+        thoughtful, practical digital experiences.
+      </p>
+      <p class="hint fade" style="--d:.7s">Move your cursor near the button</p>
+    </section>
+
+    <section class="work" id="work">
+      <h2>Selected work</h2>
+      <div class="grid">
+        <a class="card" href="#work"><div class="thumb" style="--c:#1d1d1f">Hotel website</div><div class="meta"><b>Hotel website</b><span class="tag">Concept 01</span></div><p>A concept demo: a calm hotel site with a booking-style enquiry flow.</p></a>
+        <a class="card" href="#work"><div class="thumb" style="--c:#3a3a3c">Restaurant website</div><div class="meta"><b>Restaurant website</b><span class="tag">Concept 02</span></div><p>A concept demo: a menu-led site with hours and reservation prompts.</p></a>
+        <a class="card" href="#work"><div class="thumb" style="--c:#2c2c2e">Real estate website</div><div class="meta"><b>Real estate website</b><span class="tag">Concept 03</span></div><p>A concept demo: property listings with filters and enquiry forms.</p></a>
+        <a class="card" href="#work"><div class="thumb" style="--c:#48484a">Corporate website</div><div class="meta"><b>Corporate website</b><span class="tag">Concept 04</span></div><p>A concept demo: a clear business site for services, team and contact.</p></a>
+      </div>
+      <div class="end">
+        <p>Like what you see?</p>
+        <a class="pill" href="mailto:allankerry100@gmail.com">let's collaborate</a>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("arm");
+  const ctx = canvas.getContext("2d");
+  const pill = document.getElementById("pill");
+  const wrap = document.getElementById("btnWrap");
+  let W = 0, H = 0, DPR = 1;
+
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  // ---- line-art hand, drawn with fingers pointing "up" (−y), wrist at 0,0 ----
+  const OPEN = new Path2D("M-13 2 L-15 -24 Q-17 -30 -20 -36 L-23 -56 Q-24 -63 -18 -64 Q-13 -64 -12 -58 L-9 -40 L-9 -66 Q-9 -73 -3 -73 Q2 -73 2 -66 L2 -42 L5 -66 Q6 -73 12 -72 Q17 -71 16 -64 L12 -40 L18 -56 Q20 -62 25 -60 Q29 -58 28 -52 L21 -30 Q19 -22 23 -19 L31 -27 Q37 -32 41 -27 Q44 -23 40 -18 L24 -2 Q17 5 6 5 L-6 5 Q-12 5 -13 2 Z");
+  const FIST = new Path2D("M-15 2 L-17 -26 Q-18 -44 -2 -46 L14 -46 Q27 -45 27 -34 L27 -22 Q35 -24 36 -16 Q36 -9 27 -6 L22 2 Q17 6 6 6 L-6 6 Q-13 6 -15 2 Z");
+  const CREASES_OPEN = new Path2D("M-12 -40 Q-10 -34 -6 -32 M0 -42 L0 -34 M9 -40 L8 -33 M-4 -16 Q4 -12 12 -16");
+  const CREASES_FIST = new Path2D("M-12 -30 Q-2 -34 10 -30 M-14 -20 Q-2 -24 12 -20 M-2 -46 L-2 -38 M8 -46 L8 -38 M18 -45 L17 -37");
+  const CUFF = new Path2D("M-16 4 L-17 16 L22 16 L22 4 Z");
+
+  function drawHand(x, y, angle, grab, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    // two slightly offset passes = a hand-drawn line
+    for (const [dx, dy, w, a] of [[0.8, 0.6, 1.4, .35], [0, 0, 2.2, 1]]) {
+      ctx.save();
+      ctx.translate(dx, dy);
+      ctx.strokeStyle = `rgba(13,13,13,${a})`;
+      ctx.lineWidth = w;
+      ctx.fillStyle = "#fff";
+      ctx.fill(CUFF); ctx.stroke(CUFF);
+      ctx.fill(grab ? FIST : OPEN); ctx.stroke(grab ? FIST : OPEN);
+      ctx.lineWidth = w * .7;
+      ctx.stroke(grab ? CREASES_FIST : CREASES_OPEN);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // ---- motion state ----
+  const REACH = Math.min(460, innerWidth * .7);
+  let mouse = { x: -9999, y: -9999, active: false };
+  let hand = { x: 0, y: 0, vx: 0, vy: 0 };
+  let tilt = 0, tiltV = 0, pullX = 0, pullY = 0, grabbing = false, t = 0;
+
+  // each strand has its own wobble so the arm looks like a tangled web
+  const STRANDS = Array.from({ length: 30 }, (_, i) => ({
+    base: Math.random(),                 // where along the underside it starts
+    sx: (Math.random() - .5) * 90,       // how far it bulges out
+    sy: Math.random() * 60,
+    ph: Math.random() * Math.PI * 2,
+    sp: .6 + Math.random() * 1.4,
+    w: .6 + Math.random() * 1.3,
+    a: .35 + Math.random() * .55,
+    end: (Math.random() - .5) * 16,      // spread at the wrist
+  }));
+
+  addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
+  document.addEventListener("pointerleave", () => { mouse.active = false; });
+  addEventListener("pointerup", e => { if (e.pointerType !== "mouse") mouse.active = false; });
+
+  function frame(now) {
+    const dt = Math.min(.033, (now - (frame.last || now)) / 1000);
+    frame.last = now;
+    t += dt;
+
+    const r = wrap.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const bw = pill.offsetWidth, bh = pill.offsetHeight;
+    // where the arm comes out: the underside of the button, a little left of centre
+    const ax = cx - bw * .12 + pullX, ay = cy + bh * .32 + pullY;
+
+    // the hand chases the cursor when it's close enough, otherwise it tucks back under
+    const dxm = mouse.x - ax, dym = mouse.y - ay;
+    const dm = Math.hypot(dxm, dym);
+    let tx, ty;
+    const visible = r.bottom > 0 && r.top < H;
+    if (mouse.active && visible && dm < REACH * 1.25 && !reduced) {
+      const k = Math.min(1, REACH / Math.max(dm, 1));          // can only stretch so far
+      tx = ax + dxm * k; ty = ay + dym * k;
+    } else {
+      tx = ax - 6; ty = ay + 18 + Math.sin(t * 1.6) * 3;       // resting, peeking out
+    }
+
+    const K = 70, D = 11;
+    hand.vx += (K * (tx - hand.x) - D * hand.vx) * dt;
+    hand.vy += (K * (ty - hand.y) - D * hand.vy) * dt;
+    hand.x += hand.vx * dt; hand.y += hand.vy * dt;
+    if (!frame.init) { hand.x = tx; hand.y = ty; frame.init = true; }
+
+    grabbing = mouse.active && Math.hypot(mouse.x - hand.x, mouse.y - hand.y) < 34;
+
+    // the button gets tugged and tilts toward the hand
+    const ext = Math.hypot(hand.x - ax, hand.y - ay);
+    const strain = Math.min(1, ext / REACH);
+    const targetTilt = reduced ? 0 : Math.max(-22, Math.min(22, (hand.x - ax) * .05 * strain * 2));
+    tiltV += (120 * (targetTilt - tilt) - 14 * tiltV) * dt;
+    tilt += tiltV * dt;
+    const tpx = (hand.x - ax) * .05 * strain, tpy = (hand.y - ay) * .05 * strain;
+    pullX += (tpx - pullX) * Math.min(1, dt * 8);
+    pullY += (tpy - pullY) * Math.min(1, dt * 8);
+    pill.style.transform = `translate(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)`;
+
+    // ---- draw ----
+    ctx.clearRect(0, 0, W, H);
+    const ang = Math.atan2(hand.y - ay, hand.x - ax);
+    const nx = -Math.sin(ang), ny = Math.cos(ang);             // sideways to the arm
+    const handAngle = ang + Math.PI / 2;                       // fingers point away from the button
+    // wrist sits a little behind the hand's palm
+    const wx = hand.x - Math.cos(ang) * 4, wy = hand.y - Math.sin(ang) * 4;
+    const tilted = tilt * Math.PI / 180;
+
+    for (const s of STRANDS) {
+      // start points spread along the underside of the (tilted) button
+      const lx = (s.base - .5) * bw * .36, ly = 0;
+      const sx = ax + lx * Math.cos(tilted) - ly * Math.sin(tilted);
+      const sy = ay + lx * Math.sin(tilted) + ly * Math.cos(tilted);
+      const wob = Math.sin(t * s.sp + s.ph);
+      const ex = wx + nx * s.end, ey = wy + ny * s.end;
+      const c1x = sx + s.sx * .5 + nx * wob * 10, c1y = sy + 30 + s.sy;
+      const c2x = ex - Math.cos(ang) * (40 + ext * .25) + nx * (s.sx * .6 + wob * 18);
+      const c2y = ey - Math.sin(ang) * (40 + ext * .25) + ny * (s.sx * .6 + wob * 18);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
+      ctx.strokeStyle = `rgba(13,13,13,${s.a})`;
+      ctx.lineWidth = s.w;
+      ctx.stroke();
+    }
+    const sc = Math.max(.75, Math.min(1.15, innerWidth / 1100));
+    drawHand(hand.x, hand.y, handAngle, grabbing, sc);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // nav menu
+  const nav = document.getElementById("nav");
+  const menuBtn = document.getElementById("menuBtn");
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  nav.querySelectorAll(".links a").forEach(a =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", false);
+    })
+  );
+</script>
+</body>
+</html>
